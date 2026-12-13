@@ -1,4 +1,5 @@
 from random import *    # pour le hasard
+import matplotlib.pyplot as plt    # pour les courbes
 
 # les stratégies possibles pour un couple
 STRATEGIES = ["nb_fixe", "veut_garcon", "veut_fille", "aleatoire"]
@@ -132,24 +133,67 @@ class Generation:    # classe génération
         return nb_garcons, nb_filles    # renvoie le nombre de garçons et de filles
 
 
+####################
+##### Courbes ######
+####################
+
+def simulation(strategie, nb_individus, nb_generations):    # simule plusieurs générations
+    ratios_garcons = []    # liste des ratios de garçons par génération
+    nb_enfants_par_gen = []    # liste du nombre d'enfants par génération
+    for i in range(nb_generations):    # pour chaque génération
+        gen = Generation(nb_individus)    # on crée une génération
+        gen.Gen0(50)    # 50% de femmes au départ
+        gen.formation_couple(strategie)    # on forme les couples
+        gen.faire_enfants()    # les couples font des enfants
+        garcons, filles = gen.stats_enfants()    # on récupère les stats
+        total = garcons + filles    # nombre total d'enfants
+        if total > 0:    # si il y a des enfants
+            ratios_garcons.append(garcons / total * 100)    # on ajoute le ratio de garçons
+        else:    # sinon pas d'enfants
+            ratios_garcons.append(50)    # on met 50% par défaut
+        nb_enfants_par_gen.append(total)    # on ajoute le nombre d'enfants
+    return ratios_garcons, nb_enfants_par_gen    # renvoie les résultats
+
+
+def courbe_ratio(nb_individus, nb_generations):    # courbe du ratio garçons par stratégie
+    plt.figure(figsize=(10, 6))    # crée une figure de 10x6
+    for strat in STRATEGIES:    # pour chaque stratégie
+        ratios, _ = simulation(strat, nb_individus, nb_generations)    # on simule
+        plt.plot(range(1, nb_generations + 1), ratios, label=strat)    # on trace la courbe
+    plt.axhline(y=50, color="gray", linestyle="--", label="50%")    # ligne de référence à 50%
+    plt.xlabel("Numéro de la génération")    # légende axe X
+    plt.ylabel("Ratio de garçons (%)")    # légende axe Y
+    plt.title("Ratio de garçons selon la stratégie")    # titre du graphique
+    plt.legend()    # affiche la légende
+    plt.grid(True)    # affiche la grille
+    plt.savefig("courbe_ratio.png")    # sauvegarde l'image
+    plt.show()    # affiche le graphique
+    print("Courbe sauvegardée dans courbe_ratio.png")    # message de confirmation
+
+
+def courbe_nb_enfants(nb_individus, nb_generations):    # courbe du nombre d'enfants par stratégie
+    plt.figure(figsize=(10, 6))    # crée une figure de 10x6
+    for strat in STRATEGIES:    # pour chaque stratégie
+        _, nb_enfants = simulation(strat, nb_individus, nb_generations)    # on simule
+        plt.plot(range(1, nb_generations + 1), nb_enfants, label=strat)    # on trace la courbe
+    plt.xlabel("Numéro de la génération")    # légende axe X
+    plt.ylabel("Nombre d'enfants")    # légende axe Y
+    plt.title("Nombre d'enfants selon la stratégie")    # titre du graphique
+    plt.legend()    # affiche la légende
+    plt.grid(True)    # affiche la grille
+    plt.savefig("courbe_nb_enfants.png")    # sauvegarde l'image
+    plt.show()    # affiche le graphique
+    print("Courbe sauvegardée dans courbe_nb_enfants.png")    # message de confirmation
+
+
 #####################
 ###### Console ######
 #####################
 
-print("=== Test d'un couple ===")    # titre du test
-Homme = Individu("h")    # on crée un homme
-Femme = Individu("f")    # on crée une femme
-Famille = Couple("veut_garcon", Homme, Femme)    # on crée un couple qui veut un garçon
-enfants = Famille.appliquer_strategie()    # le couple fait des enfants selon sa stratégie
-print("Nombre d'enfants :", len(enfants))    # affiche le nombre d'enfants
-for e in enfants:    # pour chaque enfant
-    print("  -", e.get_sexe())    # affiche le sexe de l'enfant
-
+print("=== Simulation sur 20 générations de 100 individus ===")    # titre
 print()    # saut de ligne
-print("=== Simulation par stratégie ===")    # titre de la simulation
 
 for strat in STRATEGIES:    # pour chaque stratégie
-    print()    # saut de ligne
     print("--- Stratégie :", strat, "---")    # affiche la stratégie
     gen = Generation(100)    # on crée une génération de 100 individus
     gen.Gen0(50)    # 50% de femmes
@@ -157,10 +201,10 @@ for strat in STRATEGIES:    # pour chaque stratégie
     gen.faire_enfants()    # les couples font des enfants
     garcons, filles = gen.stats_enfants()    # on récupère les stats
     total = garcons + filles    # nombre total d'enfants
-    print("Nombre de couples :", len(gen.get_population_couple()))    # affiche le nombre de couples
-    print("Nombre total d'enfants :", total)    # affiche le nombre total d'enfants
-    print("Garçons :", garcons)    # affiche le nombre de garçons
-    print("Filles :", filles)    # affiche le nombre de filles
+    print("Couples :", len(gen.get_population_couple()), "| Enfants :", total, "| Garçons :", garcons, "| Filles :", filles)    # affiche les stats
     if total > 0:    # si il y a des enfants
-        print("Ratio garçons :", round(garcons / total * 100, 1), "%")    # affiche le ratio de garçons
-        print("Ratio filles :", round(filles / total * 100, 1), "%")    # affiche le ratio de filles
+        print("Ratio garçons :", round(garcons / total * 100, 1), "%")    # affiche le ratio
+    print()    # saut de ligne
+
+courbe_ratio(100, 20)    # trace la courbe des ratios sur 20 générations
+courbe_nb_enfants(100, 20)    # trace la courbe du nombre d'enfants sur 20 générations
