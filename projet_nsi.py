@@ -1,8 +1,7 @@
 from random import *    # pour le hasard
-import matplotlib.pyplot as plt    # pour les courbes
 
 # les stratégies possibles pour un couple
-STRATEGIES = ["nb_fixe", "veut_garcon", "veut_fille", "aleatoire"]
+STRATEGIES = ["veut_garcon", "veut_fille"]
 
 class Individu:    # classe d'une personne
     def __init__(self, sexe):    # initialise l'individu
@@ -31,15 +30,7 @@ class Couple:    # classe d'un couple
         return self.__strategie    # renvoie la stratégie
 
     def reproduction(self):    # fait un enfant
-        return Individu(choice(["h", "f"]))    # enfant avec un sexe au hasard
-
-    def reproduction_enfants(self, nb_enfants_voulu):    # fait un nombre fixe d'enfants
-        liste = []    # liste des enfants
-        nb_enfants = 0    # compteur
-        while nb_enfants < nb_enfants_voulu and randint(1, 10) > 3:    # tant qu'on a pas assez d'enfants (70% de chance de continuer)
-            nb_enfants += 1    # +1 enfant
-            liste.append(self.reproduction())    # on ajoute l'enfant
-        return liste    # renvoie les enfants
+        return Individu(choice(["h", "f"]))    # enfant avec 50% garçon, 50% fille
 
     def reproduction_enfants_voulu(self, sexe):    # fait des enfants jusqu'au sexe voulu
         liste = []    # liste des enfants
@@ -51,15 +42,10 @@ class Couple:    # classe d'un couple
         return liste    # renvoie les enfants
 
     def appliquer_strategie(self):    # applique la stratégie du couple
-        if self.__strategie == "nb_fixe":    # stratégie : nombre fixe d'enfants
-            return self.reproduction_enfants(3)    # on veut 3 enfants
-        elif self.__strategie == "veut_garcon":    # stratégie : on veut un garçon
+        if self.__strategie == "veut_garcon":    # stratégie : on veut un garçon
             return self.reproduction_enfants_voulu("h")    # on fait des enfants jusqu'à avoir un garçon
         elif self.__strategie == "veut_fille":    # stratégie : on veut une fille
             return self.reproduction_enfants_voulu("f")    # on fait des enfants jusqu'à avoir une fille
-        elif self.__strategie == "aleatoire":    # stratégie : nombre aléatoire d'enfants
-            nb = randint(1, 5)    # on choisit un nombre entre 1 et 5
-            return self.reproduction_enfants(nb)    # on fait ce nombre d'enfants
 
 
 ######################
@@ -133,64 +119,11 @@ class Generation:    # classe génération
         return nb_garcons, nb_filles    # renvoie le nombre de garçons et de filles
 
 
-####################
-##### Courbes ######
-####################
-
-def simulation(strategie, nb_individus, nb_generations):    # simule plusieurs générations
-    ratios_garcons = []    # liste des ratios de garçons par génération
-    nb_enfants_par_gen = []    # liste du nombre d'enfants par génération
-    for i in range(nb_generations):    # pour chaque génération
-        gen = Generation(nb_individus)    # on crée une génération
-        gen.Gen0(50)    # 50% de femmes au départ
-        gen.formation_couple(strategie)    # on forme les couples
-        gen.faire_enfants()    # les couples font des enfants
-        garcons, filles = gen.stats_enfants()    # on récupère les stats
-        total = garcons + filles    # nombre total d'enfants
-        if total > 0:    # si il y a des enfants
-            ratios_garcons.append(garcons / total * 100)    # on ajoute le ratio de garçons
-        else:    # sinon pas d'enfants
-            ratios_garcons.append(50)    # on met 50% par défaut
-        nb_enfants_par_gen.append(total)    # on ajoute le nombre d'enfants
-    return ratios_garcons, nb_enfants_par_gen    # renvoie les résultats
-
-
-def courbe_ratio(nb_individus, nb_generations):    # courbe du ratio garçons par stratégie
-    plt.figure(figsize=(10, 6))    # crée une figure de 10x6
-    for strat in STRATEGIES:    # pour chaque stratégie
-        ratios, _ = simulation(strat, nb_individus, nb_generations)    # on simule
-        plt.plot(range(1, nb_generations + 1), ratios, label=strat)    # on trace la courbe
-    plt.axhline(y=50, color="gray", linestyle="--", label="50%")    # ligne de référence à 50%
-    plt.xlabel("Numéro de la génération")    # légende axe X
-    plt.ylabel("Ratio de garçons (%)")    # légende axe Y
-    plt.title("Ratio de garçons selon la stratégie")    # titre du graphique
-    plt.legend()    # affiche la légende
-    plt.grid(True)    # affiche la grille
-    plt.savefig("courbe_ratio.png")    # sauvegarde l'image
-    plt.show()    # affiche le graphique
-    print("Courbe sauvegardée dans courbe_ratio.png")    # message de confirmation
-
-
-def courbe_nb_enfants(nb_individus, nb_generations):    # courbe du nombre d'enfants par stratégie
-    plt.figure(figsize=(10, 6))    # crée une figure de 10x6
-    for strat in STRATEGIES:    # pour chaque stratégie
-        _, nb_enfants = simulation(strat, nb_individus, nb_generations)    # on simule
-        plt.plot(range(1, nb_generations + 1), nb_enfants, label=strat)    # on trace la courbe
-    plt.xlabel("Numéro de la génération")    # légende axe X
-    plt.ylabel("Nombre d'enfants")    # légende axe Y
-    plt.title("Nombre d'enfants selon la stratégie")    # titre du graphique
-    plt.legend()    # affiche la légende
-    plt.grid(True)    # affiche la grille
-    plt.savefig("courbe_nb_enfants.png")    # sauvegarde l'image
-    plt.show()    # affiche le graphique
-    print("Courbe sauvegardée dans courbe_nb_enfants.png")    # message de confirmation
-
-
 #####################
 ###### Console ######
 #####################
 
-print("=== Simulation sur 20 générations de 100 individus ===")    # titre
+print("=== Simulation de 100 individus ===")    # titre
 print()    # saut de ligne
 
 for strat in STRATEGIES:    # pour chaque stratégie
@@ -205,6 +138,3 @@ for strat in STRATEGIES:    # pour chaque stratégie
     if total > 0:    # si il y a des enfants
         print("Ratio garçons :", round(garcons / total * 100, 1), "%")    # affiche le ratio
     print()    # saut de ligne
-
-courbe_ratio(100, 20)    # trace la courbe des ratios sur 20 générations
-courbe_nb_enfants(100, 20)    # trace la courbe du nombre d'enfants sur 20 générations
