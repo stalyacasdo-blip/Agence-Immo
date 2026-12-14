@@ -150,9 +150,10 @@ def courbe_strategies(nb_individus, nb_generations):    # trace les 2 courbes
     plt.plot(generations, ratios_garcon, color="blue", label="veut_garcon", linewidth=2)    # courbe bleue pour veut_garcon
     plt.plot(generations, ratios_fille, color="deeppink", label="veut_fille", linewidth=2)    # courbe rose pour veut_fille
     plt.axhline(y=50, color="gray", linestyle="--", label="50%")    # ligne de référence à 50%
+    plt.xticks(generations)    # force les nombres entiers sur l'axe X
     plt.xlabel("Numéro de la génération")    # légende axe X
-    plt.ylabel("Ratio de garçons (%)")    # légende axe Y
-    plt.title("Ratio de garçons selon la stratégie")    # titre du graphique
+    plt.ylabel("Ratio des sexes (%)")    # légende axe Y
+    plt.title("Ratio des sexes selon la stratégie de reproduction")    # titre du graphique
     plt.legend()    # affiche la légende
     plt.grid(True)    # affiche la grille
     plt.savefig("courbe_strategies.png")    # sauvegarde l'image
