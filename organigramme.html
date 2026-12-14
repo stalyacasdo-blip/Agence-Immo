@@ -1,11 +1,10 @@
 <title>Organigramme projet NSI</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Organigramme du projet NSI de simulation de population. Diagramme montrant les classes Individu, Couple et Generation et leurs méthodes, avec les stratégies de reproduction.">
+<meta name="claude:search" content="Organigramme algorithme du projet NSI simulation de population. Flowchart montrant le déroulement de la simulation avec les stratégies veut_garcon et veut_fille.">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 
 <style>
-  /* vertical flow: classes → methods → relationships */
   :root {
     --bg: #fafafa;
     --fg: #1a1a2e;
@@ -14,9 +13,9 @@
     --border: #d8dae5;
     --accent: #3a5bc7;
     --accent-light: #edf0fa;
-    --strategy: #d4740a;
-    --strategy-light: #fdf3e6;
-    --link: #7c8db5;
+    --yes: #2d8a4e;
+    --no: #c0392b;
+    --strat: #d4740a;
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
   }
@@ -29,9 +28,9 @@
       --border: #2e2f3e;
       --accent: #6b8bef;
       --accent-light: #1c2240;
-      --strategy: #e8982e;
-      --strategy-light: #2a2010;
-      --link: #5a6a8e;
+      --yes: #4eca6a;
+      --no: #e74c3c;
+      --strat: #e8982e;
       color-scheme: dark;
     }
   }
@@ -43,9 +42,9 @@
     --border: #2e2f3e;
     --accent: #6b8bef;
     --accent-light: #1c2240;
-    --strategy: #e8982e;
-    --strategy-light: #2a2010;
-    --link: #5a6a8e;
+    --yes: #4eca6a;
+    --no: #e74c3c;
+    --strat: #e8982e;
     color-scheme: dark;
   }
 
@@ -71,12 +70,10 @@
   .subtitle {
     color: var(--muted);
     font-size: 0.85rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
-  figure {
-    margin: 0;
-  }
+  figure { margin: 0; }
 
   figcaption {
     font-size: 0.8rem;
@@ -91,170 +88,120 @@
     display: block;
     margin: 0 auto;
   }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.2rem;
-    justify-content: center;
-    margin-top: 1.5rem;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .legend-swatch {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
 </style>
 
-<h1>Organigramme du projet</h1>
-<p class="subtitle">Architecture des classes et flux de la simulation de population</p>
+<h1>Organigramme de l'algorithme</h1>
+<p class="subtitle">Déroulement de la simulation avec les stratégies veut_garcon et veut_fille</p>
 
 <figure>
-  <svg viewBox="0 0 820 680" role="img" aria-label="Organigramme montrant les 3 classes Individu, Couple et Generation avec leurs attributs, méthodes et les 4 stratégies de reproduction, reliées par des flèches indiquant les dépendances.">
+  <svg viewBox="0 0 620 1060" role="img" aria-label="Organigramme de l'algorithme de simulation de population montrant le flux depuis les paramètres d'entrée jusqu'à l'affichage de la courbe, en passant par la création de la génération, la formation des couples, le choix de stratégie et la reproduction.">
     <defs>
       <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
         <polygon points="0 0, 10 3.5, 0 7" fill="currentColor"/>
       </marker>
-      <marker id="arrow-accent" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
-        <polygon points="0 0, 10 3.5, 0 7" fill="var(--accent)"/>
+      <marker id="arrow-yes" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--yes)"/>
       </marker>
-      <marker id="arrow-strat" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
-        <polygon points="0 0, 10 3.5, 0 7" fill="var(--strategy)"/>
+      <marker id="arrow-no" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+        <polygon points="0 0, 10 3.5, 0 7" fill="var(--no)"/>
       </marker>
     </defs>
 
-    <!-- ═══════ INDIVIDU ═══════ -->
-    <rect x="30" y="30" width="220" height="150" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
-    <rect x="30" y="30" width="220" height="36" rx="8" fill="var(--accent)" stroke="none"/>
-    <rect x="30" y="58" width="220" height="8" fill="var(--accent)" stroke="none"/>
-    <text x="140" y="54" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="14" font-weight="700">Individu</text>
+    <!-- ═══════ DEBUT ═══════ -->
+    <ellipse cx="310" cy="30" rx="50" ry="22" fill="var(--accent)" stroke="none"/>
+    <text x="310" y="35" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="13" font-weight="700">Début</text>
 
-    <text x="46" y="88" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Attributs</text>
-    <text x="46" y="106" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__sexe : "h" ou "f"</text>
+    <!-- Flèche Début → Paramètres -->
+    <line x1="310" y1="52" x2="310" y2="78" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <line x1="46" y1="116" x2="234" y2="116" stroke="var(--border)" stroke-width="0.8"/>
+    <!-- ═══════ PARAMETRES ═══════ -->
+    <rect x="160" y="80" width="300" height="50" rx="6" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5" rx="25"/>
+    <text x="310" y="101" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Paramètres d'entrée</text>
+    <text x="310" y="118" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">nb_individus, sexe_ratio_f, nb_generations</text>
 
-    <text x="46" y="132" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Methodes</text>
-    <text x="46" y="150" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_sexe()</text>
+    <!-- Flèche Paramètres → Gen0 -->
+    <line x1="310" y1="130" x2="310" y2="158" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <!-- ═══════ COUPLE ═══════ -->
-    <rect x="300" y="30" width="220" height="290" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
-    <rect x="300" y="30" width="220" height="36" rx="8" fill="var(--accent)" stroke="none"/>
-    <rect x="300" y="58" width="220" height="8" fill="var(--accent)" stroke="none"/>
-    <text x="410" y="54" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="14" font-weight="700">Couple</text>
+    <!-- ═══════ GENERATION 0 ═══════ -->
+    <rect x="150" y="160" width="320" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="310" y="181" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Génération 0 : création des individus</text>
+    <text x="310" y="198" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">50% femmes, 50% hommes (selon sexe_ratio_f)</text>
 
-    <text x="316" y="88" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Attributs</text>
-    <text x="316" y="106" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__strategie</text>
-    <text x="316" y="122" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__parent1 : Individu</text>
-    <text x="316" y="138" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__parent2 : Individu</text>
+    <!-- Flèche Gen0 → Formation couples -->
+    <line x1="310" y1="210" x2="310" y2="238" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <line x1="316" y1="148" x2="504" y2="148" stroke="var(--border)" stroke-width="0.8"/>
+    <!-- ═══════ FORMATION COUPLES ═══════ -->
+    <rect x="150" y="240" width="320" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="310" y="261" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Formation des couples au hasard</text>
+    <text x="310" y="278" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">1 homme + 1 femme pris aléatoirement</text>
 
-    <text x="316" y="166" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Methodes</text>
-    <text x="316" y="184" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_parent1()</text>
-    <text x="316" y="200" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_parent2()</text>
-    <text x="316" y="216" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_strategie()</text>
-    <text x="316" y="232" font-family="var(--font-body)" font-size="11" fill="var(--muted)">reproduction()</text>
-    <text x="316" y="248" font-family="var(--font-body)" font-size="11" fill="var(--muted)">reproduction_enfants(n)</text>
-    <text x="316" y="264" font-family="var(--font-body)" font-size="11" fill="var(--muted)">reproduction_enfants_voulu(sexe)</text>
-    <text x="316" y="284" font-family="var(--font-body)" font-size="11.5" fill="var(--accent)" font-weight="600">appliquer_strategie()</text>
+    <!-- Flèche Formation → Boucle K -->
+    <line x1="310" y1="290" x2="310" y2="328" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <!-- ═══════ GENERATION ═══════ -->
-    <rect x="570" y="30" width="220" height="330" rx="8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
-    <rect x="570" y="30" width="220" height="36" rx="8" fill="var(--accent)" stroke="none"/>
-    <rect x="570" y="58" width="220" height="8" fill="var(--accent)" stroke="none"/>
-    <text x="680" y="54" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="14" font-weight="700">Generation</text>
+    <!-- ═══════ LOSANGE : BOUCLE K ═══════ -->
+    <polygon points="310,330 460,380 310,430 160,380" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="310" y="374" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="currentColor" font-weight="600">K &lt; nb_generations ?</text>
+    <text x="310" y="392" text-anchor="middle" font-family="var(--font-body)" font-size="10" fill="var(--muted)">Il reste des générations</text>
 
-    <text x="586" y="88" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Attributs</text>
-    <text x="586" y="106" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__nb_individus</text>
-    <text x="586" y="122" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__population_h : [Individu]</text>
-    <text x="586" y="138" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__population_f : [Individu]</text>
-    <text x="586" y="154" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__population_couple : [Couple]</text>
-    <text x="586" y="170" font-family="var(--font-body)" font-size="11" fill="var(--muted)">__enfants : [Individu]</text>
+    <!-- Flèche OUI vers le bas -->
+    <line x1="310" y1="430" x2="310" y2="468" stroke="var(--yes)" stroke-width="1.5" marker-end="url(#arrow-yes)"/>
+    <text x="322" y="454" font-family="var(--font-body)" font-size="11" fill="var(--yes)" font-weight="600">Oui</text>
 
-    <line x1="586" y1="180" x2="774" y2="180" stroke="var(--border)" stroke-width="0.8"/>
+    <!-- ═══════ STRATEGIE ═══════ -->
+    <rect x="140" y="470" width="340" height="65" rx="6" fill="var(--accent-light)" stroke="var(--strat)" stroke-width="1.5"/>
+    <text x="310" y="491" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--strat)" font-weight="600">Chaque couple applique sa stratégie</text>
+    <text x="310" y="508" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">veut_garcon → enfants jusqu'à un garçon</text>
+    <text x="310" y="523" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">veut_fille → enfants jusqu'à une fille</text>
 
-    <text x="586" y="198" font-family="var(--font-body)" font-size="11.5" fill="currentColor" font-weight="600">Methodes</text>
-    <text x="586" y="216" font-family="var(--font-body)" font-size="11" fill="var(--muted)">Gen0(sexe_ratio_f)</text>
-    <text x="586" y="232" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_nb_h() / get_nb_f()</text>
-    <text x="586" y="248" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_nb_individus()</text>
-    <text x="586" y="264" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_population_h() / _f()</text>
-    <text x="586" y="280" font-family="var(--font-body)" font-size="11" fill="var(--muted)">get_population_couple()</text>
-    <text x="586" y="296" font-family="var(--font-body)" font-size="11" fill="var(--muted)">formation_couple(strategie)</text>
-    <text x="586" y="312" font-family="var(--font-body)" font-size="11" fill="var(--muted)">faire_enfants()</text>
-    <text x="586" y="332" font-family="var(--font-body)" font-size="11" fill="var(--muted)">stats_enfants()</text>
+    <!-- Flèche Stratégie → Reproduction -->
+    <line x1="310" y1="535" x2="310" y2="563" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <!-- ═══════ STRATEGIES ═══════ -->
-    <rect x="210" y="420" width="400" height="140" rx="8" fill="var(--strategy-light)" stroke="var(--strategy)" stroke-width="1.5"/>
-    <rect x="210" y="420" width="400" height="36" rx="8" fill="var(--strategy)" stroke="none"/>
-    <rect x="210" y="448" width="400" height="8" fill="var(--strategy)" stroke="none"/>
-    <text x="410" y="444" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="14" font-weight="700">Strategies de reproduction</text>
+    <!-- ═══════ REPRODUCTION ═══════ -->
+    <rect x="140" y="565" width="340" height="65" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="310" y="586" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Reproduction</text>
+    <text x="310" y="603" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">Chaque enfant : 50% garçon, 50% fille</text>
+    <text x="310" y="618" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">70% de chance de continuer si pas le bon sexe</text>
 
-    <text x="236" y="480" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">nb_fixe</text>
-    <text x="320" y="480" font-family="var(--font-body)" font-size="11" fill="var(--muted)">3 enfants max (70% chance)</text>
+    <!-- Flèche Reproduction → Calcul ratio -->
+    <line x1="310" y1="630" x2="310" y2="658" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <text x="236" y="500" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">veut_garcon</text>
-    <text x="348" y="500" font-family="var(--font-body)" font-size="11" fill="var(--muted)">jusqu'a un garcon</text>
+    <!-- ═══════ CALCUL RATIO ═══════ -->
+    <rect x="150" y="660" width="320" height="50" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="310" y="681" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Calcul du sex-ratio de la génération</text>
+    <text x="310" y="698" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">ratio = 100 × nb_garçons / total_enfants</text>
 
-    <text x="236" y="520" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">veut_fille</text>
-    <text x="336" y="520" font-family="var(--font-body)" font-size="11" fill="var(--muted)">jusqu'a une fille</text>
+    <!-- Flèche Calcul → Stockage -->
+    <line x1="310" y1="710" x2="310" y2="738" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <text x="236" y="540" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">aleatoire</text>
-    <text x="326" y="540" font-family="var(--font-body)" font-size="11" fill="var(--muted)">1 a 5 enfants (70% chance)</text>
+    <!-- ═══════ STOCKAGE ═══════ -->
+    <rect x="160" y="740" width="300" height="40" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="310" y="765" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Stocker la valeur du ratio (liste)</text>
 
-    <!-- ═══════ FONCTIONS LIBRES ═══════ -->
-    <rect x="210" y="610" width="400" height="50" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-    <text x="410" y="630" text-anchor="middle" font-family="var(--font-display)" font-size="13" fill="currentColor" font-weight="700">Fonctions libres</text>
-    <text x="410" y="648" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--muted)">simulation() · courbe_ratio() · courbe_nb_enfants()</text>
+    <!-- Flèche retour vers le losange (K+1) -->
+    <line x1="460" y1="760" x2="540" y2="760" stroke="var(--accent)" stroke-width="1.5"/>
+    <line x1="540" y1="760" x2="540" y2="380" stroke="var(--accent)" stroke-width="1.5"/>
+    <line x1="540" y1="380" x2="462" y2="380" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="552" y="570" font-family="var(--font-body)" font-size="11" fill="var(--accent)" font-weight="600">K = K + 1</text>
 
-    <!-- ═══════ FLECHES ═══════ -->
-    <!-- Individu → Couple : "compose" -->
-    <line x1="250" y1="105" x2="298" y2="105" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-    <text x="274" y="98" text-anchor="middle" font-family="var(--font-body)" font-size="9.5" fill="var(--accent)">compose</text>
+    <!-- Flèche NON vers la droite puis vers le bas -->
+    <line x1="160" y1="380" x2="80" y2="380" stroke="var(--no)" stroke-width="1.5"/>
+    <line x1="80" y1="380" x2="80" y2="880" stroke="var(--no)" stroke-width="1.5"/>
+    <line x1="80" y1="880" x2="148" y2="880" stroke="var(--no)" stroke-width="1.5" marker-end="url(#arrow-no)"/>
+    <text x="92" y="400" font-family="var(--font-body)" font-size="11" fill="var(--no)" font-weight="600">Non</text>
 
-    <!-- Couple → Generation : "contenu dans" -->
-    <line x1="520" y1="165" x2="568" y2="165" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-    <text x="544" y="158" text-anchor="middle" font-family="var(--font-body)" font-size="9.5" fill="var(--accent)">stocke</text>
+    <!-- ═══════ AFFICHAGE COURBE ═══════ -->
+    <rect x="150" y="855" width="320" height="55" rx="6" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="310" y="878" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="currentColor" font-weight="600">Affichage de la courbe</text>
+    <text x="310" y="896" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--muted)">Sex-ratio en fonction de la génération</text>
 
-    <!-- Strategies → Couple : "utilisée par" -->
-    <line x1="410" y1="420" x2="410" y2="322" stroke="var(--strategy)" stroke-width="1.5" marker-end="url(#arrow-strat)"/>
-    <text x="420" y="376" font-family="var(--font-body)" font-size="9.5" fill="var(--strategy)">choisie par</text>
+    <!-- Flèche Courbe → Fin -->
+    <line x1="310" y1="910" x2="310" y2="948" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <!-- Generation → Fonctions libres -->
-    <line x1="680" y1="360" x2="680" y2="630" stroke="currentColor" stroke-width="1" stroke-dasharray="5,4"/>
-    <line x1="680" y1="630" x2="612" y2="630" stroke="currentColor" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-    <text x="692" y="500" font-family="var(--font-body)" font-size="9.5" fill="var(--muted)" transform="rotate(90, 692, 500)">utilise</text>
-
-    <!-- Couple.reproduction → Individu : "crée" -->
-    <path d="M300,250 C200,250 200,200 200,180" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-accent)"/>
-    <text x="216" y="228" font-family="var(--font-body)" font-size="9.5" fill="var(--accent)">cree</text>
+    <!-- ═══════ FIN ═══════ -->
+    <ellipse cx="310" cy="975" rx="50" ry="22" fill="var(--accent)" stroke="none"/>
+    <text x="310" y="980" text-anchor="middle" fill="#fff" font-family="var(--font-display)" font-size="13" font-weight="700">Fin</text>
 
   </svg>
 
-  <figcaption>Architecture des 3 classes et des 4 strategies de reproduction du simulateur</figcaption>
+  <figcaption>Algorithme complet de la simulation de population avec les stratégies veut_garcon et veut_fille</figcaption>
 </figure>
-
-<div class="legend">
-  <div class="legend-item">
-    <div class="legend-swatch" style="background: var(--accent)"></div>
-    <span>Classes</span>
-  </div>
-  <div class="legend-item">
-    <div class="legend-swatch" style="background: var(--strategy)"></div>
-    <span>Strategies</span>
-  </div>
-  <div class="legend-item">
-    <div class="legend-swatch" style="background: var(--border); border: 1px solid var(--muted)"></div>
-    <span>Fonctions libres</span>
-  </div>
-</div>
