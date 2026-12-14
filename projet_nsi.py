@@ -1,4 +1,5 @@
 from random import *    # pour le hasard
+import matplotlib.pyplot as plt    # pour les courbes
 
 # les stratégies possibles pour un couple
 STRATEGIES = ["veut_garcon", "veut_fille"]
@@ -119,6 +120,46 @@ class Generation:    # classe génération
         return nb_garcons, nb_filles    # renvoie le nombre de garçons et de filles
 
 
+####################
+##### Courbes ######
+####################
+
+def simulation(strategie, nb_individus, nb_generations):    # simule plusieurs générations
+    ratios_garcons = []    # liste des ratios de garçons par génération
+    for i in range(nb_generations):    # pour chaque génération
+        gen = Generation(nb_individus)    # on crée une génération
+        gen.Gen0(50)    # 50% de femmes au départ
+        gen.formation_couple(strategie)    # on forme les couples
+        gen.faire_enfants()    # les couples font des enfants
+        garcons, filles = gen.stats_enfants()    # on récupère les stats
+        total = garcons + filles    # nombre total d'enfants
+        if total > 0:    # si il y a des enfants
+            ratios_garcons.append(garcons / total * 100)    # on ajoute le ratio de garçons
+        else:    # sinon pas d'enfants
+            ratios_garcons.append(50)    # on met 50% par défaut
+    return ratios_garcons    # renvoie les ratios
+
+
+def courbe_strategies(nb_individus, nb_generations):    # trace les 2 courbes
+    generations = list(range(1, nb_generations + 1))    # liste [1, 2, 3, ..., nb_generations]
+
+    ratios_garcon = simulation("veut_garcon", nb_individus, nb_generations)    # simule la stratégie veut_garcon
+    ratios_fille = simulation("veut_fille", nb_individus, nb_generations)    # simule la stratégie veut_fille
+
+    plt.figure(figsize=(10, 6))    # crée une figure de 10x6
+    plt.plot(generations, ratios_garcon, color="blue", label="veut_garcon", linewidth=2)    # courbe bleue pour veut_garcon
+    plt.plot(generations, ratios_fille, color="deeppink", label="veut_fille", linewidth=2)    # courbe rose pour veut_fille
+    plt.axhline(y=50, color="gray", linestyle="--", label="50%")    # ligne de référence à 50%
+    plt.xlabel("Numéro de la génération")    # légende axe X
+    plt.ylabel("Ratio de garçons (%)")    # légende axe Y
+    plt.title("Ratio de garçons selon la stratégie")    # titre du graphique
+    plt.legend()    # affiche la légende
+    plt.grid(True)    # affiche la grille
+    plt.savefig("courbe_strategies.png")    # sauvegarde l'image
+    plt.show()    # affiche le graphique
+    print("Courbe sauvegardée dans courbe_strategies.png")    # message de confirmation
+
+
 #####################
 ###### Console ######
 #####################
@@ -138,3 +179,5 @@ for strat in STRATEGIES:    # pour chaque stratégie
     if total > 0:    # si il y a des enfants
         print("Ratio garçons :", round(garcons / total * 100, 1), "%")    # affiche le ratio
     print()    # saut de ligne
+
+courbe_strategies(100, 20)    # trace les courbes sur 20 générations
